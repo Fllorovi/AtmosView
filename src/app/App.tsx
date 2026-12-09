@@ -9,6 +9,7 @@ import type { WeatherData } from '../features/weather/types/weatherData'
 
 import { getWeather } from '../features/weather/services/weatherService'
 import CurrentWeather from '../features/weather/components/CurrentWeather'
+import DailyForecast from '../features/weather/components/DailySlider'
 
 function App() {
   const [selectedLocation, setSelectedLocation] =
@@ -62,32 +63,35 @@ function App() {
     }
   }
 
-  
-return (
-  <main className="min-h-screen bg-slate-950 p-6 text-white">
-    <LocationSearch onSelect={handleLocationSelect} />
+  return (
+    <main className="min-h-screen bg-slate-950 p-6 text-white">
+      <LocationSearch onSelect={handleLocationSelect} />
 
-    {selectedLocation && (
-      <section className="mt-6">
-        {isLoading && (
-          <p className="mt-3 text-slate-400">
-            Загрузка погоды...
-          </p>
-        )}
+      {selectedLocation && (
+        <section className="mt-6">
+          {isLoading && (
+            <p className="mt-3 text-slate-400">
+              Загрузка погоды...
+            </p>
+          )}
 
-        {error && (
-          <p className="mt-3 text-red-400">
-            {error}
-          </p>
-        )}
+          {error && (
+            <p className="mt-3 text-red-400">
+              {error}
+            </p>
+          )}
 
-        {weather && (
-          <CurrentWeather weather={weather} />
-        )}
-      </section>
-    )}
-  </main>
-)
+          {weather && (
+            <>
+              <CurrentWeather weather={weather} />
+
+              <DailyForecast forecast={weather.daily} />
+            </>
+          )}
+        </section>
+      )}
+    </main>
+  )
 }
 
 export default App
